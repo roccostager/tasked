@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteRouteImport } from './routes/_layout/route'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
+import { Route as LayoutInboxRouteImport } from './routes/_layout/inbox'
+import { Route as LayoutTodayRouteImport } from './routes/_layout/today'
 
 const LayoutRouteRoute = LayoutRouteRouteImport.update({
   id: '/_layout',
@@ -21,24 +23,41 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LayoutRouteRoute,
 } as any)
+const LayoutInboxRoute = LayoutInboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
+  getParentRoute: () => LayoutRouteRoute,
+} as any)
+const LayoutTodayRoute = LayoutTodayRouteImport.update({
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => LayoutRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
+  '/inbox': typeof LayoutInboxRoute
+  '/today': typeof LayoutTodayRoute
 }
 export interface FileRoutesByTo {
+  '/inbox': typeof LayoutInboxRoute
+  '/today': typeof LayoutTodayRoute
   '/': typeof LayoutIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_layout': typeof LayoutRouteRouteWithChildren
+  '/_layout/inbox': typeof LayoutInboxRoute
+  '/_layout/today': typeof LayoutTodayRoute
   '/_layout/': typeof LayoutIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/inbox' | '/today'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/_layout' | '/_layout/'
+  to: '/inbox' | '/today' | '/'
+  id:
+    '__root__' | '/_layout' | '/_layout/inbox' | '/_layout/today' | '/_layout/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -61,14 +80,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRouteRoute
     }
+    '/_layout/inbox': {
+      id: '/_layout/inbox'
+      path: '/inbox'
+      fullPath: '/inbox'
+      preLoaderRoute: typeof LayoutInboxRouteImport
+      parentRoute: typeof LayoutRouteRoute
+    }
+    '/_layout/today': {
+      id: '/_layout/today'
+      path: '/today'
+      fullPath: '/today'
+      preLoaderRoute: typeof LayoutTodayRouteImport
+      parentRoute: typeof LayoutRouteRoute
+    }
   }
 }
 
 interface LayoutRouteRouteChildren {
+  LayoutInboxRoute: typeof LayoutInboxRoute
+  LayoutTodayRoute: typeof LayoutTodayRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
 }
 
 const LayoutRouteRouteChildren: LayoutRouteRouteChildren = {
+  LayoutInboxRoute: LayoutInboxRoute,
+  LayoutTodayRoute: LayoutTodayRoute,
   LayoutIndexRoute: LayoutIndexRoute,
 }
 
