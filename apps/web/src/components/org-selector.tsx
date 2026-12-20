@@ -1,6 +1,7 @@
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@tasked/ui/components/ui/sidebar';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuGroup, DropdownMenuContent } from '@tasked/ui/components/ui/dropdown-menu';
-import { ChevronsUpDown } from 'lucide-react';
+import { Button } from '@tasked/ui/components/ui/button';
+import { ChevronsUpDown, SquarePlus } from 'lucide-react';
 
 function OrgSelector() {
     return <SidebarMenu>
@@ -16,7 +17,8 @@ function OrgSelector() {
                     </SidebarMenuButton>
                 } />
                 <DropdownMenuGroup>
-                    <DropdownMenuContent>
+                    <DropdownMenuContent className="flex flex-col">
+                        <Button variant="ghost" className="flex justify-start text-muted-foreground"><SquarePlus /><span>Create New Organisation</span></Button>
                     </DropdownMenuContent>
                 </DropdownMenuGroup>
             </DropdownMenu>
