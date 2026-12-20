@@ -12,7 +12,6 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@tasked/db": "workspace:*",
     "dotenv": "^18.0.10",
     "drizzle-orm": "1.0.0-rc.6"
   },
