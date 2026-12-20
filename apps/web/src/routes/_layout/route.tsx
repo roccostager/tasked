@@ -4,9 +4,15 @@ export const Route = createFileRoute('/_layout')({
     component: RouteComponent,
 })
 
+import { SidebarProvider, SidebarTrigger } from '@tasked/ui/components/ui/sidebar'
+import { WebSidebar } from '@/components/web-sidebar'
+
 function RouteComponent() {
-    return <div>
-        <p>Hello "/_layout"!</p>
-        <Outlet />
-    </div>
+    return <SidebarProvider>
+        <WebSidebar />
+        <SidebarTrigger />
+        <div>
+            <Outlet />
+        </div>
+    </SidebarProvider>
 }
