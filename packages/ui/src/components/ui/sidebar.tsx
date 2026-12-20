@@ -6,23 +6,23 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-import { useIsMobile } from "@workspace/ui/hooks/use-mobile"
-import { Button } from "@workspace/ui/components/ui/button"
-import { Input } from "@workspace/ui/components/ui/input"
-import { Separator } from "@workspace/ui/components/ui/separator"
+import { useIsMobile } from "@tasked/ui/hooks/use-mobile"
+import { Button } from "@tasked/ui/components/ui/button"
+import { Input } from "@tasked/ui/components/ui/input"
+import { Separator } from "@tasked/ui/components/ui/separator"
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@workspace/ui/components/ui/sheet"
-import { Skeleton } from "@workspace/ui/components/ui/skeleton"
+} from "@tasked/ui/components/ui/sheet"
+import { Skeleton } from "@tasked/ui/components/ui/skeleton"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@workspace/ui/components/ui/tooltip"
+} from "@tasked/ui/components/ui/tooltip"
 import { PanelLeftIcon } from "lucide-react"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
