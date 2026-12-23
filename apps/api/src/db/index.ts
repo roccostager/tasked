@@ -1,5 +1,7 @@
 import 'dotenv/config';
 import { drizzle } from 'drizzle-orm/postgres';
-import { relations } from '@/db/relations';
+import { authRelations } from "@/db/auth-schema";
 
-export const db = drizzle(process.env.DATABASE_URL!, { relations });
+export const db = drizzle(process.env.DATABASE_URL!, {
+    relations: { ...authRelations }
+});
