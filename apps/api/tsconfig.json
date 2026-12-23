@@ -1,9 +1,15 @@
 {
     "compilerOptions": {
         "rootDir": "./src",
-        "outDir": "./dist"
+        "outDir": "./dist",
+        "paths": {
+            "@/*": [
+                "./src/*.ts"
+            ]
+        }
     },
     "include": [
-        "src"
+        "src",
+        "auth-schema.ts"
     ]
 }
