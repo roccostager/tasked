@@ -2,6 +2,7 @@ import { user, session, account } from '@/db/auth-schema';
 import { defineRelations } from "drizzle-orm";
 
 export const relations = defineRelations({ user, session, account }, (r) => ({
+    // Better Auth Relations:
     user: {
         sessions: r.many.session({
             from: r.user.id,
