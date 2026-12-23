@@ -15,7 +15,7 @@
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-router-devtools": "^1.167.5",
     "@tasked/ui": "workspace:*",
-    "better-auth": "^1.7.31",
+    "better-auth": "catalog:",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

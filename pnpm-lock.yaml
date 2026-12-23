@@ -4,6 +4,12 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    better-auth:
+      specifier: ^1.7.31
+      version: 1.7.31
+
 importers:
 
   .:
@@ -24,7 +30,7 @@ importers:
   apps/api:
     dependencies:
       better-auth:
-        specifier: ^1.7.31
+        specifier: 'catalog:'
         version: 1.7.31(@opentelemetry/api@1.9.1)(drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.9.1)(zod@4.6.7)))(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.9.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       dotenv:
         specifier: ^18.0.10
@@ -64,7 +70,7 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       better-auth:
-        specifier: ^1.7.31
+        specifier: 'catalog:'
         version: 1.7.31(@opentelemetry/api@1.9.1)(drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.9.1)(zod@4.6.7)))(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.9.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.94.0
