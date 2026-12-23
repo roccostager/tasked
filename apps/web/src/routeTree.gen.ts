@@ -9,112 +9,141 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LayoutRouteRouteImport } from './routes/_layout/route'
-import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
-import { Route as LayoutInboxRouteImport } from './routes/_layout/inbox'
-import { Route as LayoutTodayRouteImport } from './routes/_layout/today'
+import { Route as ProtectedRouteRouteImport } from './routes/_protected/route'
+import { Route as ProtectedLayoutRouteRouteImport } from './routes/_protected/_layout/route'
+import { Route as ProtectedLayoutIndexRouteImport } from './routes/_protected/_layout/index'
+import { Route as ProtectedLayoutInboxRouteImport } from './routes/_protected/_layout/inbox'
+import { Route as ProtectedLayoutTodayRouteImport } from './routes/_protected/_layout/today'
 
-const LayoutRouteRoute = LayoutRouteRouteImport.update({
-  id: '/_layout',
+const ProtectedRouteRoute = ProtectedRouteRouteImport.update({
+  id: '/_protected',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LayoutIndexRoute = LayoutIndexRouteImport.update({
+const ProtectedLayoutRouteRoute = ProtectedLayoutRouteRouteImport.update({
+  id: '/_layout',
+  getParentRoute: () => ProtectedRouteRoute,
+} as any)
+const ProtectedLayoutIndexRoute = ProtectedLayoutIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => LayoutRouteRoute,
+  getParentRoute: () => ProtectedLayoutRouteRoute,
 } as any)
-const LayoutInboxRoute = LayoutInboxRouteImport.update({
+const ProtectedLayoutInboxRoute = ProtectedLayoutInboxRouteImport.update({
   id: '/inbox',
   path: '/inbox',
-  getParentRoute: () => LayoutRouteRoute,
+  getParentRoute: () => ProtectedLayoutRouteRoute,
 } as any)
-const LayoutTodayRoute = LayoutTodayRouteImport.update({
+const ProtectedLayoutTodayRoute = ProtectedLayoutTodayRouteImport.update({
   id: '/today',
   path: '/today',
-  getParentRoute: () => LayoutRouteRoute,
+  getParentRoute: () => ProtectedLayoutRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof LayoutIndexRoute
-  '/inbox': typeof LayoutInboxRoute
-  '/today': typeof LayoutTodayRoute
+  '/': typeof ProtectedLayoutIndexRoute
+  '/inbox': typeof ProtectedLayoutInboxRoute
+  '/today': typeof ProtectedLayoutTodayRoute
 }
 export interface FileRoutesByTo {
-  '/inbox': typeof LayoutInboxRoute
-  '/today': typeof LayoutTodayRoute
-  '/': typeof LayoutIndexRoute
+  '/': typeof ProtectedLayoutIndexRoute
+  '/inbox': typeof ProtectedLayoutInboxRoute
+  '/today': typeof ProtectedLayoutTodayRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_layout': typeof LayoutRouteRouteWithChildren
-  '/_layout/inbox': typeof LayoutInboxRoute
-  '/_layout/today': typeof LayoutTodayRoute
-  '/_layout/': typeof LayoutIndexRoute
+  '/_protected': typeof ProtectedRouteRouteWithChildren
+  '/_protected/_layout': typeof ProtectedLayoutRouteRouteWithChildren
+  '/_protected/_layout/inbox': typeof ProtectedLayoutInboxRoute
+  '/_protected/_layout/today': typeof ProtectedLayoutTodayRoute
+  '/_protected/_layout/': typeof ProtectedLayoutIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths: '/' | '/inbox' | '/today'
   fileRoutesByTo: FileRoutesByTo
-  to: '/inbox' | '/today' | '/'
+  to: '/' | '/inbox' | '/today'
   id:
-    '__root__' | '/_layout' | '/_layout/inbox' | '/_layout/today' | '/_layout/'
+    | '__root__'
+    | '/_protected'
+    | '/_protected/_layout'
+    | '/_protected/_layout/inbox'
+    | '/_protected/_layout/today'
+    | '/_protected/_layout/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  LayoutRouteRoute: typeof LayoutRouteRouteWithChildren
+  ProtectedRouteRoute: typeof ProtectedRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_layout': {
-      id: '/_layout'
+    '/_protected': {
+      id: '/_protected'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof LayoutRouteRouteImport
+      preLoaderRoute: typeof ProtectedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_layout/': {
-      id: '/_layout/'
+    '/_protected/_layout': {
+      id: '/_protected/_layout'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ProtectedLayoutRouteRouteImport
+      parentRoute: typeof ProtectedRouteRoute
+    }
+    '/_protected/_layout/': {
+      id: '/_protected/_layout/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof LayoutIndexRouteImport
-      parentRoute: typeof LayoutRouteRoute
+      preLoaderRoute: typeof ProtectedLayoutIndexRouteImport
+      parentRoute: typeof ProtectedLayoutRouteRoute
     }
-    '/_layout/inbox': {
-      id: '/_layout/inbox'
+    '/_protected/_layout/inbox': {
+      id: '/_protected/_layout/inbox'
       path: '/inbox'
       fullPath: '/inbox'
-      preLoaderRoute: typeof LayoutInboxRouteImport
-      parentRoute: typeof LayoutRouteRoute
+      preLoaderRoute: typeof ProtectedLayoutInboxRouteImport
+      parentRoute: typeof ProtectedLayoutRouteRoute
     }
-    '/_layout/today': {
-      id: '/_layout/today'
+    '/_protected/_layout/today': {
+      id: '/_protected/_layout/today'
       path: '/today'
       fullPath: '/today'
-      preLoaderRoute: typeof LayoutTodayRouteImport
-      parentRoute: typeof LayoutRouteRoute
+      preLoaderRoute: typeof ProtectedLayoutTodayRouteImport
+      parentRoute: typeof ProtectedLayoutRouteRoute
     }
   }
 }
 
-interface LayoutRouteRouteChildren {
-  LayoutInboxRoute: typeof LayoutInboxRoute
-  LayoutTodayRoute: typeof LayoutTodayRoute
-  LayoutIndexRoute: typeof LayoutIndexRoute
+interface ProtectedLayoutRouteRouteChildren {
+  ProtectedLayoutInboxRoute: typeof ProtectedLayoutInboxRoute
+  ProtectedLayoutTodayRoute: typeof ProtectedLayoutTodayRoute
+  ProtectedLayoutIndexRoute: typeof ProtectedLayoutIndexRoute
 }
 
-const LayoutRouteRouteChildren: LayoutRouteRouteChildren = {
-  LayoutInboxRoute: LayoutInboxRoute,
-  LayoutTodayRoute: LayoutTodayRoute,
-  LayoutIndexRoute: LayoutIndexRoute,
+const ProtectedLayoutRouteRouteChildren: ProtectedLayoutRouteRouteChildren = {
+  ProtectedLayoutInboxRoute: ProtectedLayoutInboxRoute,
+  ProtectedLayoutTodayRoute: ProtectedLayoutTodayRoute,
+  ProtectedLayoutIndexRoute: ProtectedLayoutIndexRoute,
 }
 
-const LayoutRouteRouteWithChildren = LayoutRouteRoute._addFileChildren(
-  LayoutRouteRouteChildren,
+const ProtectedLayoutRouteRouteWithChildren =
+  ProtectedLayoutRouteRoute._addFileChildren(ProtectedLayoutRouteRouteChildren)
+
+interface ProtectedRouteRouteChildren {
+  ProtectedLayoutRouteRoute: typeof ProtectedLayoutRouteRouteWithChildren
+}
+
+const ProtectedRouteRouteChildren: ProtectedRouteRouteChildren = {
+  ProtectedLayoutRouteRoute: ProtectedLayoutRouteRouteWithChildren,
+}
+
+const ProtectedRouteRouteWithChildren = ProtectedRouteRoute._addFileChildren(
+  ProtectedRouteRouteChildren,
 )
 
 const rootRouteChildren: RootRouteChildren = {
-  LayoutRouteRoute: LayoutRouteRouteWithChildren,
+  ProtectedRouteRoute: ProtectedRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
