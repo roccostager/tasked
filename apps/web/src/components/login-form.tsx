@@ -1,27 +1,37 @@
 import { authClient } from "@/lib/auth";
 import { useForm } from "@tanstack/react-form";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { loginSchema } from "@tasked/schema/auth/emailSchema";
 import { Button } from "@tasked/ui/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@tasked/ui/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldLabel, FieldSeparator } from "@tasked/ui/components/ui/field";
 import { Input } from "@tasked/ui/components/ui/input";
+import { Spinner } from "@tasked/ui/components/ui/spinner";
 
 function LoginForm() {
 
+  const navigate = useNavigate();
+
   const form = useForm({
-    defaultValues: {
-      email: '',
-      password: '',
-    },
+    defaultValues: { email: "", password: "" },
+    canSubmitWhenInvalid: true,
     validators: {
       onSubmit: loginSchema,
+      onSubmitAsync: async ({ value }) => {
+        try {
+          const { error } = await authClient.signIn.email(loginSchema.parse(value));
+          if (error) {
+            return { form: error.message ?? "Sign in failed", fields: {} };
+          }
+        } catch {
+          return { form: "Couldn't reach the server. Try again.", fields: {} };
+        }
+      },
     },
-    onSubmit: async ({ value }) => {
-      const credentials = loginSchema.parse(value);
-      const { data, error } = await authClient.signIn.email({ ...credentials });
+    onSubmit: async () => {
+      await navigate({ to: "/" }); // your post-login route
     },
-  })
+  });
 
   return <Card>
     <CardHeader className="flex flex-col items-center">
@@ -83,7 +93,20 @@ function LoginForm() {
         />
 
         <Field>
-          <Button type="submit">Login</Button>
+          <form.Subscribe
+            selector={(state) => state.errorMap.onSubmit}
+            children={(error) =>
+              typeof error === "string" && <FieldError>{error}</FieldError>
+            }
+          />
+          <form.Subscribe
+            selector={(state) => state.isSubmitting}
+            children={(isSubmitting) => (
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? <><Spinner /> Logging in...</> : "Login"}
+              </Button>
+            )}
+          />
           <FieldDescription className="text-center">
             Don&apos;t have an account? <Link to="/auth/signup">Sign Up</Link>
           </FieldDescription>
