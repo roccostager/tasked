@@ -31,6 +31,9 @@
       ],
       "@tasked/ui/*": [
         "../../packages/ui/src/*"
+      ],
+      "@tasked/schema/*": [
+        "../../packages/schema/src/*"
       ]
     }
   },
