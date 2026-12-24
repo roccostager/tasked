@@ -27,7 +27,7 @@ function SignupForm() {
           const { error } = await authClient.signUp.email({
             email,
             password,
-            name: email.split("@")[0], // Better Auth requires a name
+            name: email.split("@")[0], // Better Auth requires name
           });
           if (error) {
             return { form: error.message ?? "Sign up failed", fields: {} };
@@ -38,7 +38,7 @@ function SignupForm() {
       },
     },
     onSubmit: async () => {
-      await navigate({ to: "/" }); // your post-signup route
+      await navigate({ to: "/" }); // After-signup route
     },
   });
 

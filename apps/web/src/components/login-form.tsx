@@ -29,7 +29,7 @@ function LoginForm() {
       },
     },
     onSubmit: async () => {
-      await navigate({ to: "/" }); // your post-login route
+      await navigate({ to: "/" });  // After-login route
     },
   });
 
