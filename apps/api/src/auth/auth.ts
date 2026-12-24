@@ -4,7 +4,7 @@ import { db } from "@/db/index";
 import * as schema from "@/db/auth-schema"
 
 export const auth = betterAuth({
-    baseUrl: process.env.BETTER_AUTH_URL as string,
+    baseURL: process.env.BETTER_AUTH_URL as string,
     basePath: "/auth",
     database: drizzleAdapter(db, {
         provider: "pg",
@@ -15,7 +15,7 @@ export const auth = betterAuth({
         ...(process.env.NODE_ENV === "production" && {
             crossSubDomainCookies: {
                 enabled: true,
-                domain: "",
+                domain: process.env.DOMAIN as string,
             }
         }),
     },

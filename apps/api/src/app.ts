@@ -7,14 +7,7 @@ import cors from 'cors';
 const app = express();
 const port = process.env.PORT;
 
-app.use(
-    cors({
-        origin: [process.env.API_URL as string],
-        credentials: true,
-        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allowedHeaders: ["Content-Type", "Authorization"],
-    })
-);
+app.use(cors({ origin: process.env.APP_URL, credentials: true }));
 
 app.all('/auth/{*any}', toNodeHandler(auth));
 
