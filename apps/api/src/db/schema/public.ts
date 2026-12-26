@@ -1,4 +1,4 @@
-import { pgTable, text, varchar, pgEnum, uniqueIndex, foreignKey } from "drizzle-orm/pg-core";
+import { pgTable, uuid, text, varchar, pgEnum, unique, foreignKey } from "drizzle-orm/pg-core";
 import { idUuidv7 } from "./columns.helper";
 import { defineRelationsPart } from "drizzle-orm";
 
@@ -15,12 +15,11 @@ export const task = pgTable(
         ...idUuidv7,
         title: text("title").notNull(),
         status: statusEnum().default("incomplete").notNull(),
-        projectId: text("project_id").references(() => project.id, { onDelete: "cascade" }).notNull(),
-        parentId: text("parent_id"),
+        projectId: uuid("project_id").references(() => project.id, { onDelete: "cascade" }).notNull(),
+        parentId: uuid("parent_id"),
     },
     (t) => [
-        // Required: a foreign key can only target a unique set of columns
-        uniqueIndex("task_id_project_id_unique").on(t.id, t.projectId),
+        unique("task_id_project_id_unique").on(t.id, t.projectId),
         foreignKey({
             name: "task_parent_same_project_fk",
             columns: [t.parentId, t.projectId],
@@ -44,14 +43,15 @@ export const publicRelations = defineRelationsPart(
             project: r.one.project({
                 from: r.task.projectId,
                 to: r.project.id,
+                optional: false,
             }),
             parent: r.one.task({
-                from: r.task.parentId,
-                to: r.task.id,
+                from: [r.task.parentId, r.task.projectId],
+                to: [r.task.id, r.task.projectId],
             }),
             children: r.many.task({
-                from: r.task.id,
-                to: r.task.parentId,
+                from: [r.task.id, r.task.projectId],
+                to: [r.task.parentId, r.task.projectId],
             }),
         },
     })
