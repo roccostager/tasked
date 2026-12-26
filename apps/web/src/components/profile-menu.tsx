@@ -1,4 +1,5 @@
 import type { Session } from "@/lib/auth";
+import { Link } from "@tanstack/react-router";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuGroup, DropdownMenuLabel } from "@tasked/ui/components/ui/dropdown-menu";
 import { Separator } from "@tasked/ui/components/ui/separator";
 import { Settings } from "lucide-react";
@@ -29,8 +30,8 @@ function ProfileMenu({ session }: Props) {
       </DropdownMenuGroup>
       <Separator />
       <DropdownMenuGroup>
-        <DropdownMenuLabel className="font-bold text-muted-foreground capitalize text-sm p-1">General</DropdownMenuLabel>
-        <DropdownMenuItem className="p-1"><Settings /> Settings</DropdownMenuItem>
+        <DropdownMenuLabel className="font-bold text-muted-foreground capitalize text-sm p-0">General</DropdownMenuLabel>
+        <DropdownMenuItem className="px-1" render={<Link to="/profile/settings" />}><Settings /> Settings</DropdownMenuItem>
       </DropdownMenuGroup>
     </DropdownMenuContent>
   </DropdownMenu >

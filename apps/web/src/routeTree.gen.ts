@@ -20,6 +20,7 @@ import { Route as AuthVerifyEmailRouteImport } from './routes/auth/verify-email'
 import { Route as ProtectedLayoutIndexRouteImport } from './routes/_protected/_layout/index'
 import { Route as ProtectedLayoutInboxRouteImport } from './routes/_protected/_layout/inbox'
 import { Route as ProtectedLayoutTodayRouteImport } from './routes/_protected/_layout/today'
+import { Route as ProtectedLayoutProfileSettingsRouteImport } from './routes/_protected/_layout/profile/settings'
 
 const ProtectedRouteRoute = ProtectedRouteRouteImport.update({
   id: '/_protected',
@@ -74,6 +75,12 @@ const ProtectedLayoutTodayRoute = ProtectedLayoutTodayRouteImport.update({
   path: '/today',
   getParentRoute: () => ProtectedLayoutRouteRoute,
 } as any)
+const ProtectedLayoutProfileSettingsRoute =
+  ProtectedLayoutProfileSettingsRouteImport.update({
+    id: '/profile/settings',
+    path: '/profile/settings',
+    getParentRoute: () => ProtectedLayoutRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof ProtectedLayoutIndexRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/auth/verify-email': typeof AuthVerifyEmailRoute
   '/inbox': typeof ProtectedLayoutInboxRoute
   '/today': typeof ProtectedLayoutTodayRoute
+  '/profile/settings': typeof ProtectedLayoutProfileSettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof ProtectedLayoutIndexRoute
@@ -96,6 +104,7 @@ export interface FileRoutesByTo {
   '/auth/verify-email': typeof AuthVerifyEmailRoute
   '/inbox': typeof ProtectedLayoutInboxRoute
   '/today': typeof ProtectedLayoutTodayRoute
+  '/profile/settings': typeof ProtectedLayoutProfileSettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -110,6 +119,7 @@ export interface FileRoutesById {
   '/_protected/_layout/inbox': typeof ProtectedLayoutInboxRoute
   '/_protected/_layout/today': typeof ProtectedLayoutTodayRoute
   '/_protected/_layout/': typeof ProtectedLayoutIndexRoute
+  '/_protected/_layout/profile/settings': typeof ProtectedLayoutProfileSettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -123,6 +133,7 @@ export interface FileRouteTypes {
     | '/auth/verify-email'
     | '/inbox'
     | '/today'
+    | '/profile/settings'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -134,6 +145,7 @@ export interface FileRouteTypes {
     | '/auth/verify-email'
     | '/inbox'
     | '/today'
+    | '/profile/settings'
   id:
     | '__root__'
     | '/_protected'
@@ -147,6 +159,7 @@ export interface FileRouteTypes {
     | '/_protected/_layout/inbox'
     | '/_protected/_layout/today'
     | '/_protected/_layout/'
+    | '/_protected/_layout/profile/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -233,6 +246,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedLayoutTodayRouteImport
       parentRoute: typeof ProtectedLayoutRouteRoute
     }
+    '/_protected/_layout/profile/settings': {
+      id: '/_protected/_layout/profile/settings'
+      path: '/profile/settings'
+      fullPath: '/profile/settings'
+      preLoaderRoute: typeof ProtectedLayoutProfileSettingsRouteImport
+      parentRoute: typeof ProtectedLayoutRouteRoute
+    }
   }
 }
 
@@ -240,12 +260,14 @@ interface ProtectedLayoutRouteRouteChildren {
   ProtectedLayoutInboxRoute: typeof ProtectedLayoutInboxRoute
   ProtectedLayoutTodayRoute: typeof ProtectedLayoutTodayRoute
   ProtectedLayoutIndexRoute: typeof ProtectedLayoutIndexRoute
+  ProtectedLayoutProfileSettingsRoute: typeof ProtectedLayoutProfileSettingsRoute
 }
 
 const ProtectedLayoutRouteRouteChildren: ProtectedLayoutRouteRouteChildren = {
   ProtectedLayoutInboxRoute: ProtectedLayoutInboxRoute,
   ProtectedLayoutTodayRoute: ProtectedLayoutTodayRoute,
   ProtectedLayoutIndexRoute: ProtectedLayoutIndexRoute,
+  ProtectedLayoutProfileSettingsRoute: ProtectedLayoutProfileSettingsRoute,
 }
 
 const ProtectedLayoutRouteRouteWithChildren =
