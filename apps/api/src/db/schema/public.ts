@@ -1,5 +1,6 @@
 import { pgTable, text, varchar, pgEnum, uniqueIndex, foreignKey } from "drizzle-orm/pg-core";
 import { idUuidv7 } from "./columns.helper";
+import { defineRelationsPart } from "drizzle-orm";
 
 export const project = pgTable("project", {
     ...idUuidv7,
@@ -28,4 +29,30 @@ export const task = pgTable(
             .onDelete("cascade")
             .onUpdate("cascade"),
     ]
+);
+
+export const publicRelations = defineRelationsPart(
+    { project, task },
+    (r) => ({
+        project: {
+            tasks: r.many.task({
+                from: r.project.id,
+                to: r.task.projectId,
+            }),
+        },
+        task: {
+            project: r.one.project({
+                from: r.task.projectId,
+                to: r.project.id,
+            }),
+            parent: r.one.task({
+                from: r.task.parentId,
+                to: r.task.id,
+            }),
+            children: r.many.task({
+                from: r.task.id,
+                to: r.task.parentId,
+            }),
+        },
+    })
 );
