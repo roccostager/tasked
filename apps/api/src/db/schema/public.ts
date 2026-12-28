@@ -2,10 +2,17 @@ import { pgTable, uuid, text, varchar, pgEnum, unique, foreignKey } from "drizzl
 import { idUuidv7 } from "./columns.helper";
 import { defineRelationsPart } from "drizzle-orm";
 
+export const organisation = pgTable("organisation", {
+    ...idUuidv7,
+    title: varchar({ length: 64 }).notNull(),
+    description: text().notNull(),
+});
+
 export const project = pgTable("project", {
     ...idUuidv7,
     title: varchar({ length: 64 }).notNull(),
     description: text().notNull(),
+    organisationId: uuid("organisation_id").notNull().references(() => organisation.id, { onDelete: "cascade" }),
 });
 
 export const statusEnum = pgEnum("status", ["complete", "incomplete"]);
@@ -31,9 +38,20 @@ export const task = pgTable(
 );
 
 export const publicRelations = defineRelationsPart(
-    { project, task },
+    { organisation, project, task },
     (r) => ({
+        organisation: {
+            projects: r.many.project({
+                from: r.organisation.id,
+                to: r.project.organisationId,
+            }),
+        },
         project: {
+            organisation: r.one.organisation({
+                from: r.project.organisationId,
+                to: r.organisation.id,
+                optional: false,
+            }),
             tasks: r.many.task({
                 from: r.project.id,
                 to: r.task.projectId,
