@@ -12,11 +12,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tasked/schema": "workspace:*",
     "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-query": "^5.108.10",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-router-devtools": "^1.167.5",
+    "@tasked/schema": "workspace:*",
     "@tasked/ui": "workspace:*",
+    "axios": "^1.23.0",
     "better-auth": "catalog:",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
