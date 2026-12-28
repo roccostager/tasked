@@ -1,14 +1,12 @@
 {
     "compilerOptions": {
-        "rootDir": "./src",
-        "outDir": "./dist",
         "paths": {
             "@/*": [
-                "./src/*.ts"
+                "./src/*"
+            ],
+            "@tasked/schema/*": [
+                "../../packages/schema/src/*.ts"
             ]
         }
-    },
-    "include": [
-        "src"
-    ]
+    }
 }
