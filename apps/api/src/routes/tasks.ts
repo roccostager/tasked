@@ -2,24 +2,25 @@ import express from "express";
 import { db } from "@/db/index";
 import { task } from "@/db/schema/public";
 import * as schemas from "@tasked/schema/api/tasksSchema";
-import { auth } from "@/auth/auth";
-import { fromNodeHeaders } from "better-auth/node";
+import { requireAuth } from "@/auth/requireAuth";
+import { and, eq, isNull } from "drizzle-orm";
 
+// Authenticated Route
 const tasks = express.Router({ caseSensitive: true, strict: true });
 
+tasks.use(requireAuth);  // Authentication Middlware
+
 tasks.get('/inbox', async (req, res) => {
-
-    const session = await auth.api.getSession({
-        headers: fromNodeHeaders(req.headers)
-    });
-
-    const data = await db.select().from(task).where({ id: session.user.id });
+    const data = await db.select().from(task).where(and(
+        eq(task.userId, req.user.id),
+        isNull(task.projectId)
+    ));
     res.json(data);
 });
 
 tasks.post("/new", async (req, res) => {
     const { title } = schemas.newTask.parse(req.body);
-    const newTask = { title };
+    const newTask = { title, userId: req.user.id };
 
     const result = await db.insert(task).values(newTask).returning();
     return res.status(200).json(result);

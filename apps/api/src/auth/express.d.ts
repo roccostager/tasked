@@ -7,8 +7,8 @@ type SessionPayload = NonNullable<
 declare global {
     namespace Express {
         interface Request {
-            session?: SessionPayload["session"];
-            user?: SessionPayload["user"];
+            session: SessionPayload["session"];
+            user: SessionPayload["user"];
         }
     }
 }
