@@ -1,6 +1,8 @@
 import { pgTable, uuid, text, varchar, pgEnum, unique, foreignKey } from "drizzle-orm/pg-core";
 import { idUuidv7 } from "./columns.helper";
 import { defineRelationsPart } from "drizzle-orm";
+import { string } from "better-auth";
+import { user } from "@/db/schema/auth";
 
 export const organisation = pgTable("organisation", {
     ...idUuidv7,
@@ -24,6 +26,7 @@ export const task = pgTable(
         status: statusEnum().default("incomplete").notNull(),
         projectId: uuid("project_id").references(() => project.id, { onDelete: "cascade" }),
         parentId: uuid("parent_id"),
+        userId: text("user_id").references(() => user.id, { onDelete: "cascade" }).notNull(),
     },
     (t) => [
         unique("task_id_project_id_unique").on(t.id, t.projectId),
