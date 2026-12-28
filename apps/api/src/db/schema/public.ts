@@ -22,7 +22,7 @@ export const task = pgTable(
         ...idUuidv7,
         title: text("title").notNull(),
         status: statusEnum().default("incomplete").notNull(),
-        projectId: uuid("project_id").references(() => project.id, { onDelete: "cascade" }).notNull(),
+        projectId: uuid("project_id").references(() => project.id, { onDelete: "cascade" }),
         parentId: uuid("parent_id"),
     },
     (t) => [
