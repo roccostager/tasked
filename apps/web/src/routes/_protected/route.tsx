@@ -1,5 +1,6 @@
 import { authClient } from '@/lib/auth'
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 export const Route = createFileRoute('/_protected')({
   component: RouteComponent,
@@ -15,6 +16,10 @@ export const Route = createFileRoute('/_protected')({
   }
 })
 
+const queryClient = new QueryClient();
+
 function RouteComponent() {
-  return <Outlet />
+  return <QueryClientProvider client={queryClient}>
+    <Outlet />
+  </QueryClientProvider>
 }
