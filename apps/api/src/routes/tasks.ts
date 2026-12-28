@@ -6,7 +6,7 @@ import { requireAuth } from "@/auth/requireAuth";
 import { and, eq, isNull } from "drizzle-orm";
 
 // Authenticated Route
-const tasks = express.Router({ caseSensitive: true, strict: true });
+export const tasks = express.Router({ caseSensitive: true, strict: true });
 
 tasks.use(requireAuth);  // Authentication Middlware
 
