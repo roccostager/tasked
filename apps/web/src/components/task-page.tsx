@@ -11,10 +11,9 @@ function TaskPage({ scope }: Props) {
   const [isAdding, setIsAdding] = useState(false);
 
   const { error, isPending, data } = useQuery({
-    queryKey: ["todos", { scope }],
+    queryKey: ["tasks", { scope }],
     queryFn: async () => {
       const response = await instance.get("/tasks/inbox");
-      console.log(response.data);
       return response.data as Task[];
     },
   });
@@ -27,7 +26,7 @@ function TaskPage({ scope }: Props) {
       {data.map((task, i) => <div key={i}>
         {task.title}
       </div>)}
-      <AddTask />
+      <AddTask scope="inbox" />
     </div>
   </TaskContext>
 }

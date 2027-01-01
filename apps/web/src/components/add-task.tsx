@@ -5,8 +5,10 @@ import React, { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import type { Task } from "@tasked/schema/api/tasksSchema";
 import { instance } from "@/lib/axios-instance";
+import { queryClient } from "@/lib/query-client";
 
-function AddTask() {
+interface Props { scope: "inbox" };
+function AddTask({ scope }: Props) {
 
   const { isAdding, setIsAdding } = useTaskContext();
   const [isFocused, setIsFocused] = useState(false);
@@ -14,6 +16,9 @@ function AddTask() {
   const mutation = useMutation({
     mutationFn: (newTask: Task) => {
       return instance.post("/tasks/new", newTask);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks", { scope }] });
     },
   });
 
@@ -29,6 +34,7 @@ function AddTask() {
     const value = e.currentTarget.value.trim();
     if (value === "") return;
 
+    e.currentTarget.value = "";
     mutation.mutate({ title: value });
   }
 
