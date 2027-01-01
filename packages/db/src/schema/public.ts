@@ -1,7 +1,7 @@
 import { pgTable, uuid, text, varchar, pgEnum, unique, foreignKey } from "drizzle-orm/pg-core";
-import { idUuidv7 } from "@/helper/columns.helper";
+import { idUuidv7 } from "@tasked/db/helper/columns.helper";
 import { defineRelationsPart } from "drizzle-orm";
-import { user } from "@/schema/auth";
+import { user } from "@tasked/db/schema/auth";
 
 export const organisation = pgTable("organisation", {
     ...idUuidv7,

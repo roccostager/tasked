@@ -1,6 +1,6 @@
 import express from "express";
 import { db } from "@/db/index";
-import { task } from "@/db/schema/public";
+import { task } from "@tasked/db/schema/public";
 import * as schemas from "@tasked/schema/api/tasksSchema";
 import { requireAuth } from "@/auth/requireAuth";
 import { and, eq, isNull } from "drizzle-orm";
