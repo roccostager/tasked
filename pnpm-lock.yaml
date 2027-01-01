@@ -9,6 +9,13 @@ catalogs:
     better-auth:
       specifier: ^1.7.31
       version: 1.7.31
+  drizzle1:
+    drizzle-kit:
+      specifier: 1.0.0-rc.6
+      version: 1.0.0-rc.6
+    drizzle-orm:
+      specifier: 1.0.0-rc.6
+      version: 1.0.0-rc.6
 
 importers:
 
@@ -45,7 +52,7 @@ importers:
         specifier: ^18.0.10
         version: 18.0.10
       drizzle-orm:
-        specifier: 1.0.0-rc.6
+        specifier: catalog:drizzle1
         version: 1.0.0-rc.6(@opentelemetry/api@1.9.1)(zod@4.6.7)
       express:
         specifier: ^5.3.0
@@ -61,7 +68,7 @@ importers:
         specifier: ^24.19.5
         version: 24.19.5
       drizzle-kit:
-        specifier: 1.0.0-rc.6
+        specifier: catalog:drizzle1
         version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.9.1)(zod@4.6.7))
       tsx:
         specifier: ^4.23.16
@@ -148,6 +155,16 @@ importers:
       vite:
         specifier: ^8
         version: 8.4.3(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)
+
+  packages/db:
+    dependencies:
+      drizzle-orm:
+        specifier: catalog:drizzle1
+        version: 1.0.0-rc.6(@opentelemetry/api@1.9.1)(zod@4.6.7)
+    devDependencies:
+      drizzle-kit:
+        specifier: catalog:drizzle1
+        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.9.1)(zod@4.6.7))
 
   packages/schema:
     dependencies:
