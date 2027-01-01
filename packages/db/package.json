@@ -2,6 +2,9 @@
   "name": "@tasked/db",
   "version": "0.0.1",
   "private": true,
+  "exports": {
+    "./schema/*": "./src/schema/*.ts"
+  },
   "description": "",
   "main": "index.js",
   "scripts": {
