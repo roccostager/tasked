@@ -3,7 +3,7 @@ import { AddTask } from "@/components/add-task";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { instance } from "@/lib/axios-instance";
-import type { Task } from "@tasked/schema/api/tasksSchema";
+import type { Task } from "@tasked/db/types/public";
 
 interface Props { scope: "inbox" };
 function TaskPage({ scope }: Props) {
@@ -23,7 +23,7 @@ function TaskPage({ scope }: Props) {
 
   return <TaskContext value={{ isAdding, setIsAdding }}>
     <div>
-      {data.map((task, i) => <div key={i}>
+      {data.map((task) => <div key={task.id}>
         {task.title}
       </div>)}
       <AddTask scope="inbox" />

@@ -18,6 +18,9 @@
       ],
       "@tasked/schema/*": [
         "../../packages/schema/src/*"
+      ],
+      "@tasked/db/*": [
+        "../../packages/db/src/*"
       ]
     }
   }
