@@ -9,6 +9,9 @@ catalogs:
     better-auth:
       specifier: ^1.7.31
       version: 1.7.31
+    dotenv:
+      specifier: ^18.0.10
+      version: 18.0.10
   drizzle1:
     drizzle-kit:
       specifier: 1.0.0-rc.6
@@ -49,7 +52,7 @@ importers:
         specifier: ^2.8.6
         version: 2.8.6
       dotenv:
-        specifier: ^18.0.10
+        specifier: 'catalog:'
         version: 18.0.10
       drizzle-orm:
         specifier: catalog:drizzle1
@@ -158,10 +161,16 @@ importers:
 
   packages/db:
     dependencies:
+      dotenv:
+        specifier: 'catalog:'
+        version: 18.0.10
       drizzle-orm:
         specifier: catalog:drizzle1
         version: 1.0.0-rc.6(@opentelemetry/api@1.9.1)(zod@4.6.7)
     devDependencies:
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
       drizzle-kit:
         specifier: catalog:drizzle1
         version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.9.1)(zod@4.6.7))

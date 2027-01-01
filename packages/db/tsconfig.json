@@ -5,6 +5,9 @@
                 "./src/*"
             ]
         },
-        "noEmit": true
+        "noEmit": true,
+        "types": [
+            "node"
+        ]
     },
 }
