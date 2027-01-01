@@ -2,11 +2,20 @@ import { Button } from "@tasked/ui/components/ui/button";
 import { useTaskContext } from "@/providers/task-context";
 import { CirclePlus, X } from "lucide-react";
 import React, { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import type { Task } from "@tasked/schema/api/tasksSchema";
+import { instance } from "@/lib/axios-instance";
 
 function AddTask() {
 
   const { isAdding, setIsAdding } = useTaskContext();
   const [isFocused, setIsFocused] = useState(false);
+
+  const mutation = useMutation({
+    mutationFn: (newTask: Task) => {
+      return instance.post("/tasks/new", newTask);
+    },
+  });
 
   const onClick = () => {
     setIsAdding(true);
@@ -20,7 +29,7 @@ function AddTask() {
     const value = e.currentTarget.value.trim();
     if (value === "") return;
 
-    // Create new task
+    mutation.mutate({ title: value });
   }
 
   const onBlur = () => {

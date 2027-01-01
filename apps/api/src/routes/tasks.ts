@@ -19,7 +19,7 @@ tasks.get('/inbox', async (req, res) => {
 });
 
 tasks.post("/new", async (req, res) => {
-    const { title } = schemas.newTask.parse(req.body);
+    const { title } = schemas.task.parse(req.body);
     const newTask = { title, userId: req.user.id };
 
     const result = await db.insert(task).values(newTask).returning();
