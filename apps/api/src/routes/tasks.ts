@@ -15,13 +15,24 @@ tasks.get('/inbox', async (req, res) => {
         eq(task.userId, req.user.id),
         isNull(task.projectId)
     ));
-    res.json(data);
+    res.status(200).json(data);
 });
 
-tasks.post("/new", async (req, res) => {
+tasks.post('/new', async (req, res) => {
     const { title } = schemas.task.parse(req.body);
     const newTask = { title, userId: req.user.id };
 
     const result = await db.insert(task).values(newTask).returning();
     return res.status(200).json(result);
+});
+
+tasks.delete('/:id', async (req, res) => {
+    const { id } = req.params;
+    await db.delete(task).where(
+        and(
+            eq(task.id, id),
+            eq(task.userId, req.user.id)
+        )
+    );
+    return res.status(200).json({ deleted: true, id });
 });
