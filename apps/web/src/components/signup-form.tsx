@@ -1,7 +1,7 @@
 import { authClient } from "@/lib/auth";
 import { useForm } from "@tanstack/react-form";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { signupSchema } from "@tasked/schema/auth/emailSchema";
+import { signupSchema } from "@tasked/schema/auth/email-schema";
 import { Button } from "@tasked/ui/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@tasked/ui/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldLabel, FieldSeparator } from "@tasked/ui/components/ui/field";

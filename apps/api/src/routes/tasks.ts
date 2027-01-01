@@ -1,8 +1,8 @@
 import express from "express";
 import { db } from "@/db/index";
 import { task } from "@tasked/db/schema/public";
-import * as schemas from "@tasked/schema/api/tasksSchema";
-import { requireAuth } from "@/auth/requireAuth";
+import * as schemas from "@tasked/schema/api/tasks-schema";
+import { requireAuth } from "@/auth/require-auth";
 import { and, eq, isNull } from "drizzle-orm";
 
 // Authenticated Route
