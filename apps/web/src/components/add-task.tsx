@@ -3,7 +3,7 @@ import { useTaskContext } from "@/providers/task-context";
 import { CirclePlus, X } from "lucide-react";
 import React, { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import type { Task } from "@tasked/schema/api/tasksSchema";
+import type { Task } from "@tasked/schema/api/tasks-schema";
 import { instance } from "@/lib/axios-instance";
 import { queryClient } from "@/lib/query-client";
 
