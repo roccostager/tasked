@@ -4,6 +4,12 @@ packages:
 
 catalog:
   'better-auth': "^1.7.31"
+  dotenv: ^18.0.10
+
+catalogs:
+  drizzle1:
+    'drizzle-orm': 1.0.0-rc.6
+    'drizzle-kit': 1.0.0-rc.6
 
 allowBuilds:
   esbuild: true
